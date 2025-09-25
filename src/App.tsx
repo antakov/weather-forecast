@@ -1,35 +1,43 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import '@/styles/globals.scss';
+import SearchBar from '@/components/SearchBar/SearchBar';
+import WeatherCard from '@/components/WeatherCard/WeatherCard';
+import HistoryList from '@/components/HistoryList/HistoryList';
+import Toast from '@/components/Toast/Toast';
+import { useWeather } from '@/hooks/useWeather';
+import { useHistory } from '@/hooks/useHistory';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const { data, loading, error, get } = useWeather();
+  const history = useHistory(10);
+  const [lastError, setLastError] = useState<string | null>(null);
+
+  const onSearch = async (city: string) => {
+    try {
+      await get(city);
+      history.add(city);
+    } catch (e: unknown) {
+      setLastError(e?.message ?? 'Unknown error');
+    }
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
+    <div className="container">
+      <h1>Weather Forecast</h1>
+      <p style={{ color: 'var(--muted)' }}>
+        Type a city to see current weather. History is saved locally.
       </p>
-    </>
-  )
+      <SearchBar onSearch={onSearch} disabled={loading} />
+      {loading && <p>Loading…</p>}
+      {error && <p style={{ color: '#ffb3b3' }}>{error}</p>}
+      {data && <WeatherCard data={data} />}
+      <HistoryList
+        items={history.items}
+        onPick={onSearch}
+        onRemove={history.remove}
+        onUndo={history.undo}
+      />
+      {lastError && <Toast text={lastError} />}
+    </div>
+  );
 }
-
-export default App

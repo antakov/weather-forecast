@@ -1,0 +1,49 @@
+.wrap {
+  padding: 16px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+.city {
+  background: transparent;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2b0f10;
+  color: #ff8080;
+  border: 1px solid #4d1a1c;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+.undo {
+  background: #10321f;
+  color: #7fffb7;
+  border: 1px solid #1a4d2f;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
