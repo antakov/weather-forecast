@@ -37,7 +37,7 @@ The app fetches weather data from the **OpenWeatherMap API** and displays curren
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/your-username/weather-app.git
+git clone https://github.com/antakov/weather-forecast.git
 cd weather-app
 ```
 
